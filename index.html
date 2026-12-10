@@ -11,7 +11,7 @@
       --green: #2cff6d;
       --amber: #ffbe2e;
       --red: #ff3b3b;
-      --bg-panel: rgba(6, 15, 25, 0.91);
+      --bg-panel: rgba(6, 15, 25, 0.92);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body {
@@ -31,14 +31,14 @@
     }
     .hidden { display: none !important; }
 
-    /* Top In-Flight Toolbar */
+    /* Top In-Flight Quick Toolbar */
     #top-bar {
       position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
       z-index: 12; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
       width: 96vw; pointer-events: auto;
     }
     .hud-btn {
-      background: rgba(6, 18, 30, 0.86); border: 1px solid rgba(56, 243, 255, 0.45);
+      background: rgba(6, 18, 30, 0.88); border: 1px solid rgba(56, 243, 255, 0.45);
       color: var(--cyan); padding: 6px 10px; border-radius: 6px;
       font-size: 11px; font-weight: 700; cursor: pointer; letter-spacing: 0.4px;
     }
@@ -52,19 +52,19 @@
       overflow-y: auto;
     }
     .panel {
-      width: min(580px, 96vw); max-height: 94vh; overflow-y: auto;
+      width: min(600px, 96vw); max-height: 94vh; overflow-y: auto;
       background: var(--bg-panel); border: 1px solid rgba(56, 243, 255, 0.45);
       border-radius: 12px; padding: 16px 18px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.88);
     }
-    .tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
     .brand-tag { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: var(--amber); }
     .status-pill {
-      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
-      background: rgba(56, 243, 255, 0.16); border: 1px solid rgba(56, 243, 255, 0.45); color: var(--cyan);
+      font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+      background: rgba(56, 243, 255, 0.14); border: 1px solid rgba(56, 243, 255, 0.45); color: var(--cyan);
     }
     .main-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #fff; }
-    .sub-title { font-size: 11.5px; color: #9ec5d6; margin-bottom: 10px; }
+    .sub-title { font-size: 11.5px; color: #9ec5d6; margin-bottom: 8px; }
     .sec-lbl {
       display: flex; justify-content: space-between; font-size: 10px; font-weight: 800;
       color: var(--cyan); letter-spacing: 0.8px; margin: 10px 0 6px;
@@ -121,7 +121,7 @@
     }
     #scoreboard {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 18; width: min(510px, 92vw); background: rgba(6, 16, 26, 0.95);
+      z-index: 18; width: min(520px, 92vw); background: rgba(6, 16, 26, 0.95);
       border: 1px solid var(--cyan); border-radius: 10px; padding: 14px;
     }
     table.sb { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
@@ -212,7 +212,7 @@
     <div class="panel">
       <div class="tag-row">
         <span class="brand-tag">NAVAL AIR WARFARE // 6-DOF COMBAT</span>
-        <span id="mp-pill" class="status-pill">MULTIPLAYER: READY</span>
+        <span id="mp-pill" class="status-pill">INITIALIZING...</span>
       </div>
       <div class="main-title">TOP FLIGHT // 6-DOF MULTIPLAYER</div>
       <div class="sub-title">High-Detail 3D Fighters &amp; Carrier Strike Group • Share Room Link to Fly Together</div>
@@ -267,19 +267,30 @@
         </div>
       </div>
 
-      <div class="sec-lbl"><span>2. AI OPPONENTS &amp; SORTIE</span></div>
+      <div class="sec-lbl"><span>2. MISSION SORTIE &amp; AI DIFFICULTY</span></div>
       <div class="grid-3">
-        <div class="card selected" data-mode="3_BANDITS">
-          <div class="card-t">3 BANDITS</div>
+        <div class="card selected" data-mode="FLEET_INTERCEPT">
+          <div class="card-t">FLEET INTERCEPT</div>
           <div class="card-m">Live Players + 3 Su-27 AI</div>
         </div>
-        <div class="card" data-mode="5_ACES">
-          <div class="card-t">5 ACES</div>
+        <div class="card" data-mode="ACE_DOGFIGHT">
+          <div class="card-t">ACE DOGFIGHT</div>
           <div class="card-m">Intense 5-Flanker Furball</div>
         </div>
-        <div class="card" data-mode="PVP_ONLY">
-          <div class="card-t">PVP ONLY</div>
-          <div class="card-m">Players &amp; Carrier Aerobatics</div>
+        <div class="card" data-mode="FREE_FLIGHT">
+          <div class="card-t">FREE FLIGHT</div>
+          <div class="card-m">PvP &amp; Carrier Aerobatics</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card selected" data-ai="ROOKIE">
+          <div class="card-t" style="color:var(--green);">ROOKIE // CINEMATIC</div>
+          <div class="card-m">Smooth AI orbits &amp; steady windows for clean missile/gun shots</div>
+        </div>
+        <div class="card" data-ai="VETERAN">
+          <div class="card-t" style="color:var(--amber);">VETERAN // TACTICAL</div>
+          <div class="card-m">Aggressive AI intercept turns &amp; faster missile launches</div>
         </div>
       </div>
 
@@ -331,9 +342,23 @@
   </div>
 
   <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, addDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // STEP 1: PASTE YOUR FIREBASE CONFIG BELOW FOR GITHUB PAGES MULTIPLAYER
+    // (Leave placeholder values as-is to run in Single-Player / Offline mode)
+    // =========================================================================
+    const USER_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAjUst1qK5MEI3A5Ag24dyzP_Sb6D4pf1A",
+      authDomain: "sfs-school-flight-sim.firebaseapp.com",
+      projectId: "sfs-school-flight-sim",
+      storageBucket: "sfs-school-flight-sim.firebasestorage.app",
+      messagingSenderId: "187489295346",
+      appId: "1:187489295346:web:5dde2511758cefa59fa96b"
+    };
+    const USER_APP_ID = "top-flight-6dof";
 
     // =========================================================================
     // 1. GLOBAL DIAGNOSTIC ERROR BANNER & SAFE URL HELPERS (NO HISTORY API)
@@ -369,8 +394,7 @@
 
     function buildInviteUrl(roomCode) {
       try {
-        const base = window.location.href.split('?')[0].split('#')[0];
-        return base + '?room=' + encodeURIComponent(roomCode);
+        return window.location.origin + window.location.pathname + '?room=' + encodeURIComponent(roomCode);
       } catch (e) {
         return '?room=' + encodeURIComponent(roomCode);
       }
@@ -473,7 +497,7 @@
       ctx.fillStyle = baseHex;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Subtle metallic weathering & panel shading
+      // Metallic panel weathering & shading
       for (let i = 0; i < 24; i++) {
         ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.045)';
         ctx.fillRect((i * 73) % 440, (i * 47) % 440, 72, 64);
@@ -490,7 +514,7 @@
         ctx.closePath(); ctx.fill();
       }
 
-      // Crisp panel lines
+      // Crisp panel seams
       ctx.strokeStyle = panelHex;
       ctx.lineWidth = 2;
       for (let x = 32; x < 512; x += 64) {
@@ -1195,7 +1219,7 @@
       return root;
     }
 
-    // Supersonic Prandtl-Glauert Vapor Cone Shockwave (Visible near Mach 0.98 - 1.05)
+    // Supersonic Prandtl-Glauert Vapor Cone Shockwave (Visible near Mach 0.97 - 1.06)
     const vaporConeMesh = new THREE.Mesh(
       new THREE.ConeGeometry(7.5, 9.5, 20, 1, true),
       new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.26, side: THREE.DoubleSide })
@@ -1359,7 +1383,8 @@
     const sim = {
       mode: 'MENU', // MENU, PLAYING, PAUSED, DEBRIEF
       jet: 'F14',
-      scenario: '3_BANDITS',
+      scenario: 'FLEET_INTERCEPT',
+      aiSkill: 'ROOKIE',
       camView: 'COCKPIT',
       touchOn: ('ontouchstart' in window) || (navigator.maxTouchPoints > 0),
       kills: 0,
@@ -1409,7 +1434,7 @@
       ready: false,
       db: null,
       auth: null,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'top-flight-6dof-mp',
+      appId: USER_APP_ID,
       uid: 'pilot-' + Math.random().toString(36).slice(2, 9),
       room: getSafeRoomFromQuery(),
       callsign: 'VIPER-' + (10 + Math.floor(Math.random() * 89)),
@@ -1475,21 +1500,44 @@
       document.getElementById('t-wing').style.display = isF14 ? 'block' : 'none';
     }
 
+    function resolveFirebaseConfig() {
+      // 1. Check user-pasted GitHub Pages config first
+      if (
+        USER_FIREBASE_CONFIG &&
+        USER_FIREBASE_CONFIG.apiKey &&
+        !USER_FIREBASE_CONFIG.apiKey.startsWith('PASTE_')
+      ) {
+        return { config: USER_FIREBASE_CONFIG, appId: USER_APP_ID, token: null };
+      }
+      // 2. Fallback to runtime-injected preview config if present
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const envAppId = typeof __app_id !== 'undefined' && __app_id ? __app_id : USER_APP_ID;
+        const envToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        return { config: parsed, appId: envAppId, token: envToken };
+      }
+      return null;
+    }
+
     async function initMultiplayerAsync() {
       const pill = document.getElementById('mp-pill');
+      const resolved = resolveFirebaseConfig();
+      if (!resolved) {
+        mp.ready = false;
+        pill.textContent = 'OFFLINE // SINGLE-PLAYER — Paste FirebaseConfig in index.html for Multiplayer';
+        pill.style.color = '#ffbe2e';
+        pill.style.borderColor = '#ffbe2e';
+        return;
+      }
+
       try {
-        const rawCfg = typeof __firebase_config !== 'undefined' ? __firebase_config : (window.__firebase_config || null);
-        if (!rawCfg) {
-          pill.textContent = 'SOLO / LOCAL MODE';
-          return;
-        }
-        const cfg = typeof rawCfg === 'string' ? JSON.parse(rawCfg) : rawCfg;
-        const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+        mp.appId = resolved.appId;
+        const app = getApps().length ? getApps()[0] : initializeApp(resolved.config);
         mp.auth = getAuth(app);
         mp.db = getFirestore(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(mp.auth, __initial_auth_token);
+        if (resolved.token) {
+          await signInWithCustomToken(mp.auth, resolved.token);
         } else {
           await signInAnonymously(mp.auth);
         }
@@ -1504,7 +1552,9 @@
         }
       } catch (e) {
         mp.ready = false;
-        pill.textContent = 'SOLO / LOCAL MODE';
+        pill.textContent = 'OFFLINE // SINGLE-PLAYER — Check Firebase Auth / Domain';
+        pill.style.color = '#ffbe2e';
+        pill.style.borderColor = '#ffbe2e';
       }
     }
 
@@ -1703,8 +1753,8 @@
     }
 
     function spawnAiBandits() {
-      const count = sim.scenario === 'PVP_ONLY' ? 0 : (sim.scenario === '5_ACES' ? 5 : 3);
-      const isAce = sim.scenario === '5_ACES';
+      const count = sim.scenario === 'FREE_FLIGHT' ? 0 : (sim.scenario === 'ACE_DOGFIGHT' ? 5 : 3);
+      const isVeteran = sim.aiSkill === 'VETERAN' || sim.scenario === 'ACE_DOGFIGHT';
       for (let i = 0; i < count; i++) {
         const mesh = createSu27BanditMesh();
         const ang = (i / Math.max(1, count)) * Math.PI * 2 + 0.4;
@@ -1715,11 +1765,11 @@
         enemies.push({
           name: `FLANKER-0${i + 1}`,
           mesh, pos, quat,
-          speed: isAce ? 245 : 215,
+          speed: isVeteran ? 245 : 210,
           hp: 100,
-          ab: isAce,
-          isAce,
-          fireTimer: 3.5 + Math.random() * 4,
+          ab: isVeteran,
+          isVeteran,
+          fireTimer: 3.8 + Math.random() * 4,
           turnBias: (i % 2 === 0 ? 1 : -1)
         });
       }
@@ -1885,7 +1935,7 @@
           renderScoreboard();
           addKillFeed(`${mp.callsign} SPLASHED ${tgt.name}`, '#2cff6d');
           banner(`SPLASH ONE // ${tgt.name}!`, '#2cff6d', 2.0);
-          if (enemies.length === 0 && sim.scenario !== 'PVP_ONLY') {
+          if (enemies.length === 0 && sim.scenario !== 'FREE_FLIGHT') {
             setTimeout(() => { if (sim.mode === 'PLAYING') spawnAiBandits(); }, 2500);
           }
         }
@@ -2104,6 +2154,10 @@
       sim.scenario = c.dataset.mode;
       document.querySelectorAll('[data-mode]').forEach((el) => el.classList.toggle('selected', el === c));
     }));
+    document.querySelectorAll('[data-ai]').forEach((c) => c.addEventListener('click', () => {
+      sim.aiSkill = c.dataset.ai;
+      document.querySelectorAll('[data-ai]').forEach((el) => el.classList.toggle('selected', el === c));
+    }));
 
     function launchSortie() {
       sound.init();
@@ -2292,8 +2346,8 @@
         });
       }
 
-      // Prandtl-Glauert Transonic Vapor Cone near Mach 0.98 - 1.05
-      if (mach >= 0.98 && mach <= 1.06 && sim.camView !== 'COCKPIT') {
+      // Prandtl-Glauert Transonic Vapor Cone near Mach 0.97 - 1.06
+      if (mach >= 0.97 && mach <= 1.06 && sim.camView !== 'COCKPIT') {
         vaporConeMesh.visible = true;
         vaporConeMesh.position.copy(player.pos).addScaledVector(fwd, -1.5);
         vaporConeMesh.quaternion.copy(player.quat);
@@ -2349,11 +2403,11 @@
       for (const e of enemies) {
         const toP = player.pos.clone().sub(e.pos);
         const dist = toP.length();
-        const desiredDir = !e.isAce
+        const desiredDir = !e.isVeteran
           ? toP.normalize().add(new THREE.Vector3(Math.sin(sim.flightTime * 0.6) * 0.42 * e.turnBias, 0.05, 0)).normalize()
           : toP.normalize();
         const targetQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, -1), desiredDir);
-        e.quat.slerp(targetQ, (e.isAce ? 1.25 : 0.72) * dt);
+        e.quat.slerp(targetQ, (e.isVeteran ? 1.22 : 0.72) * dt);
         const eFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(e.quat);
         e.pos.addScaledVector(eFwd, e.speed * dt);
         if (e.pos.y < 220) e.pos.y = 220;
@@ -2362,13 +2416,13 @@
 
         e.fireTimer -= dt;
         if (e.fireTimer <= 0 && dist < 4600 && eFwd.angleTo(player.pos.clone().sub(e.pos).normalize()) < 0.35) {
-          e.fireTimer = e.isAce ? 5.5 : 9.0;
+          e.fireTimer = e.isVeteran ? 5.8 : 9.2;
           spawnMissile(e.pos, e.quat, e.speed, player, Math.random() < 0.5 ? 'IR' : 'RADAR', false, e.name);
           banner(`RWR WARNING: ${e.name} MISSILE LAUNCH!`, '#ff3b3b', 2.0);
         }
       }
 
-      // APN Missiles, Decoy Spoofing & 78-90 deg Doppler Notching
+      // APN Missiles, Decoy Spoofing & 76-90 deg Doppler Notching
       for (let i = missiles.length - 1; i >= 0; i--) {
         const m = missiles[i];
         m.life -= dt;
@@ -2390,7 +2444,7 @@
             const mToP = player.pos.clone().sub(m.pos).normalize();
             const pFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(player.quat);
             const aspectDeg = Math.abs(90 - (mToP.angleTo(pFwd) * 180 / Math.PI));
-            if (aspectDeg <= 12 && m.pos.distanceTo(player.pos) < 3500 && Math.random() < 0.035) {
+            if (aspectDeg <= 14 && m.pos.distanceTo(player.pos) < 3500 && Math.random() < 0.035) {
               m.spoofed = true;
               banner('DOPPLER NOTCH SUCCESS // RADAR LOCK BROKEN!', '#38f3ff', 1.8);
             }
@@ -2596,7 +2650,7 @@
     }
 
     // =========================================================================
-    // 12. 2D COLLIMATED HUD, TARGET DIAMONDS, LEAD PIPPER & MINI RADAR
+    // 12. 2D COLLIMATED HUD, TARGET DIAMONDS, LEAD PIPPER, TTI & MINI RADAR
     // =========================================================================
     const hudCanvas = document.getElementById('hud-canvas');
     const hctx = hudCanvas.getContext('2d');
@@ -2653,6 +2707,14 @@
       hctx.fillText(`HULL ${player.hp}%`, Math.min(w - 16, cx + 235), cy + 10);
       hctx.fillText(`WPN  ${player.wpn === 'GUN' ? 'VULCAN ' + player.ammo : (player.wpn === 'IR' ? 'AIM-9X ' + player.ir : SPECS[sim.jet].rdrName + ' ' + player.radar)}`, Math.min(w - 16, cx + 235), cy + 30);
       hctx.fillText(`FLR ${player.flares} | CHF ${player.chaff}`, Math.min(w - 16, cx + 235), cy + 50);
+
+      // Active Missile Time-To-Impact (TTI) Readout
+      const activeMsl = missiles.find((m) => m.isPlayer && m.target && !m.spoofed);
+      if (activeMsl) {
+        const tti = (activeMsl.pos.distanceTo(activeMsl.target.pos) / Math.max(100, activeMsl.speed)).toFixed(1);
+        hctx.fillStyle = '#ffbe2e';
+        hctx.fillText(`MSL TTI: ${tti}S`, Math.min(w - 16, cx + 235), cy + 70);
+      }
 
       if (player.stall) {
         hctx.fillStyle = '#ff3b3b';
@@ -2747,7 +2809,7 @@
           syncPlayerDoc(true);
         }
         sim.mfdAccum += dt;
-        if (sim.camView === 'COCKPIT' && sim.mfdAccum >= 0.066) {
+        if (sim.camView === 'COCKPIT' && sim.mfdAccum >= 0.05) {
           sim.mfdAccum = 0;
           renderCockpitMfds();
         }
